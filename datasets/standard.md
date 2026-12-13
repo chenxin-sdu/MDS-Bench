@@ -81,7 +81,10 @@ Each image corresponds to one JSON file, using a standardized medical imaging da
       "modality_secondary": "Colonoscopy",
       "anatomical_structure": ["Colon (Abdomen)"],
       "modality_special_sample": "e.g.: CT head coronal; Microscopy 40× HE",
-      "extra": {}
+      "extra": {
+        "source_file": "data/<SOURCE_PATH_RELATIVE_TO_DATA_DIR>",
+        "original_filename": "<SOURCE_FILENAME_WITH_EXT>"
+      }
     },
     "text": {
       "text_id": "NA",
@@ -129,11 +132,15 @@ Each image corresponds to one JSON file, using a standardized medical imaging da
 | `record.image_path` | Relative image path | `"images/0.png"` |
 | `context.sample.modality_primary` | Imaging modality | `"Fundus"` |
 | `context.sample.anatomical_structure` | Anatomical structure | `["Retina (Head and Neck)"]` |
+| `context.sample.extra.source_file` | Original input path relative to the dataset root | `"data/subdir/sample_0001.nii.gz"` |
+| `context.sample.extra.original_filename` | Original sample filename, including its full extension | `"sample_0001.nii.gz"` |
 | `media_geometry.media.dimension` | Data dimension | `"2D"` |
 | `media_geometry.spatial.common.pixel_size_px` | Image size | `[512, 496]` |
 | `tasks.classification.classes` | Class mapping (classification task) | `{"0": "No DR", "1": "Mild DR"}` |
 | `tasks.classification.label` | Current sample label (classification task) | `0` |
 | `provenance.timestamp_utc` | Annotation generation time | `"2025-10-29T12:03:02Z"` |
+
+Include both source fields in every annotation using the verified original input for the same sample ID in the manifest. For a sample stored in an archive or container, use its original member filename when that name is available from the source.
 
 **Select structure by task type**:
 
