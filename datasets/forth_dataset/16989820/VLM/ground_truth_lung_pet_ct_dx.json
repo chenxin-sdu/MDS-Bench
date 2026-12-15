@@ -149,6 +149,7 @@
   "classes": [
     "Adenocarcinoma",
     "Small_Cell_Carcinoma",
+    "Large_Cell_Carcinoma",
     "Squamous_Cell_Carcinoma"
   ],
   "samples": {
