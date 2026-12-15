@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "dataset_name": "Lung-PET-CT-Dx",
-  "description": "TCIA Lung-PET-CT-Dx 肺癌检测数据集 (Zenodo/IDC 16989820)。随机选中的样本均为 IDC 提供的 DICOM-SR ('Tumor bounding box') Structured Report，经 pydicom 实测 SeriesDescription='Tumor bounding box'，记录每例 CT 切片上的 2D 肿瘤边界框（Modality 字段为 SR，但其引用的影像底层为 CT）。病例 ID 前缀 A=Adenocarcinoma、B=Small Cell Carcinoma、E=Large Cell Carcinoma、G=Squamous Cell Carcinoma。样本 0-19 以 VLM/random.txt 为准。",
+  "description": "Lung-PET-CT-Dx 肺部肿瘤二维检测。VLM/random.txt 的编号 0–19 分别对应一张 DICOM 影像。按编号依次从每份 SR 的标注切片中抽取一张，候选 SOP Instance UID 去重后按字符串升序排列，使用同一个 Python random.Random(42) 实例调用 choice。source_stem 是影像的 SOP Instance UID。bbox_file 指向原始 DICOM SR，使用 ReferencedSOPInstanceUID 匹配框坐标和同组的 Finding 类别。主模态取自 DICOM Modality，均为 CT。编号 3、4、6、8、10、13、15 为 PET/CT 融合二次捕获影像，原始文件未提供 PixelSpacing。",
   "expected_count": 20,
   "modality_primary": "CT",
   "metrics": [
@@ -149,12 +149,11 @@
   "classes": [
     "Adenocarcinoma",
     "Small_Cell_Carcinoma",
-    "Large_Cell_Carcinoma",
     "Squamous_Cell_Carcinoma"
   ],
   "samples": {
     "0": {
-      "source_stem": "7089ee99-02da-4ed0-9401-fb87072521c7",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.195905860420520627520079323935",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -165,8 +164,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0031",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0031/1.3.6.1.4.1.14519.5.2.1.6655.2359.133859021307107180629263302948/SR_1.2.826.0.1.3680043.8.498.75194004734624121614887706454444572674/7089ee99-02da-4ed0-9401-fb87072521c7.dcm",
-        "original_filename": "7089ee99-02da-4ed0-9401-fb87072521c7.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0031/1.3.6.1.4.1.14519.5.2.1.6655.2359.133859021307107180629263302948/SR_1.2.826.0.1.3680043.8.498.75194004734624121614887706454444572674/7089ee99-02da-4ed0-9401-fb87072521c7.dcm"
@@ -182,7 +179,7 @@
       }
     },
     "1": {
-      "source_stem": "8363fd20-9ccc-4135-a851-697f72766a4b",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.246684034035815491773090389149",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -193,8 +190,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0119",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0119/1.3.6.1.4.1.14519.5.2.1.6655.2359.851172852613719746605290172805/SR_1.2.826.0.1.3680043.8.498.84815513350469821104598488965215637137/8363fd20-9ccc-4135-a851-697f72766a4b.dcm",
-        "original_filename": "8363fd20-9ccc-4135-a851-697f72766a4b.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0119/1.3.6.1.4.1.14519.5.2.1.6655.2359.851172852613719746605290172805/SR_1.2.826.0.1.3680043.8.498.84815513350469821104598488965215637137/8363fd20-9ccc-4135-a851-697f72766a4b.dcm"
@@ -210,7 +205,7 @@
       }
     },
     "2": {
-      "source_stem": "1963e193-4a88-4141-be41-c118b65dbd33",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.251612110868386487701335809461",
       "class": "Squamous Cell Carcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -221,8 +216,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-G0035",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-G0035/1.3.6.1.4.1.14519.5.2.1.6655.2359.271920229924867079571861838504/SR_1.2.826.0.1.3680043.8.498.27620701111874123026477312770975047607/1963e193-4a88-4141-be41-c118b65dbd33.dcm",
-        "original_filename": "1963e193-4a88-4141-be41-c118b65dbd33.dcm",
         "label_text": "Squamous Cell Carcinoma",
         "class_name": "Squamous_Cell_Carcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-G0035/1.3.6.1.4.1.14519.5.2.1.6655.2359.271920229924867079571861838504/SR_1.2.826.0.1.3680043.8.498.27620701111874123026477312770975047607/1963e193-4a88-4141-be41-c118b65dbd33.dcm"
@@ -238,7 +231,7 @@
       }
     },
     "3": {
-      "source_stem": "265835d0-6f4c-4655-8bf9-5fe97597eca8",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.137891137318009119388979295700",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -249,8 +242,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0167",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0167/1.3.6.1.4.1.14519.5.2.1.6655.2359.278683840104150114237417093539/SR_1.2.826.0.1.3680043.8.498.25454503836935552242750619837061522844/265835d0-6f4c-4655-8bf9-5fe97597eca8.dcm",
-        "original_filename": "265835d0-6f4c-4655-8bf9-5fe97597eca8.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0167/1.3.6.1.4.1.14519.5.2.1.6655.2359.278683840104150114237417093539/SR_1.2.826.0.1.3680043.8.498.25454503836935552242750619837061522844/265835d0-6f4c-4655-8bf9-5fe97597eca8.dcm"
@@ -266,7 +257,7 @@
       }
     },
     "4": {
-      "source_stem": "61201703-72ec-44cc-9143-db1454b6c462",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.170954431887572841775482506939",
       "class": "Squamous Cell Carcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -277,8 +268,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-G0036",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-G0036/1.3.6.1.4.1.14519.5.2.1.6655.2359.813346238239617252827836719551/SR_1.2.826.0.1.3680043.8.498.87297955363439205646415956558967476608/61201703-72ec-44cc-9143-db1454b6c462.dcm",
-        "original_filename": "61201703-72ec-44cc-9143-db1454b6c462.dcm",
         "label_text": "Squamous Cell Carcinoma",
         "class_name": "Squamous_Cell_Carcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-G0036/1.3.6.1.4.1.14519.5.2.1.6655.2359.813346238239617252827836719551/SR_1.2.826.0.1.3680043.8.498.87297955363439205646415956558967476608/61201703-72ec-44cc-9143-db1454b6c462.dcm"
@@ -294,7 +283,7 @@
       }
     },
     "5": {
-      "source_stem": "b8f3e566-7cee-4184-854d-a6bf26c6f924",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.156492738342631833291439505736",
       "class": "Squamous Cell Carcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -305,8 +294,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-G0021",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-G0021/1.3.6.1.4.1.14519.5.2.1.6655.2359.276948537963938899751412649082/SR_1.2.826.0.1.3680043.8.498.51909310711877141495866653350170141196/b8f3e566-7cee-4184-854d-a6bf26c6f924.dcm",
-        "original_filename": "b8f3e566-7cee-4184-854d-a6bf26c6f924.dcm",
         "label_text": "Squamous Cell Carcinoma",
         "class_name": "Squamous_Cell_Carcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-G0021/1.3.6.1.4.1.14519.5.2.1.6655.2359.276948537963938899751412649082/SR_1.2.826.0.1.3680043.8.498.51909310711877141495866653350170141196/b8f3e566-7cee-4184-854d-a6bf26c6f924.dcm"
@@ -322,7 +309,7 @@
       }
     },
     "6": {
-      "source_stem": "d18d7629-9161-4640-b963-f20f5361d5ef",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.176833574047946047642866304579",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -333,8 +320,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0254",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0254/1.3.6.1.4.1.14519.5.2.1.6655.2359.183171442744206520723851781690/SR_1.2.826.0.1.3680043.8.498.34590340390336705866976239480160818469/d18d7629-9161-4640-b963-f20f5361d5ef.dcm",
-        "original_filename": "d18d7629-9161-4640-b963-f20f5361d5ef.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0254/1.3.6.1.4.1.14519.5.2.1.6655.2359.183171442744206520723851781690/SR_1.2.826.0.1.3680043.8.498.34590340390336705866976239480160818469/d18d7629-9161-4640-b963-f20f5361d5ef.dcm"
@@ -350,7 +335,7 @@
       }
     },
     "7": {
-      "source_stem": "9e8693cf-2c7e-4e83-8bfa-1cc8f3c6408d",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.741223370228800772205850653689",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -361,8 +346,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0224",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0224/1.3.6.1.4.1.14519.5.2.1.6655.2359.158356212851602152114319419666/SR_1.2.826.0.1.3680043.8.498.14929593599964474717018590795618863653/9e8693cf-2c7e-4e83-8bfa-1cc8f3c6408d.dcm",
-        "original_filename": "9e8693cf-2c7e-4e83-8bfa-1cc8f3c6408d.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0224/1.3.6.1.4.1.14519.5.2.1.6655.2359.158356212851602152114319419666/SR_1.2.826.0.1.3680043.8.498.14929593599964474717018590795618863653/9e8693cf-2c7e-4e83-8bfa-1cc8f3c6408d.dcm"
@@ -378,7 +361,7 @@
       }
     },
     "8": {
-      "source_stem": "8ff579f1-b7db-45c7-8377-31fea10ebe6e",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.107163585781703108719588216921",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -389,8 +372,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0214",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0214/1.3.6.1.4.1.14519.5.2.1.6655.2359.105189862533447403332381192177/SR_1.2.826.0.1.3680043.8.498.8300318067517613418543778067770037634/8ff579f1-b7db-45c7-8377-31fea10ebe6e.dcm",
-        "original_filename": "8ff579f1-b7db-45c7-8377-31fea10ebe6e.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0214/1.3.6.1.4.1.14519.5.2.1.6655.2359.105189862533447403332381192177/SR_1.2.826.0.1.3680043.8.498.8300318067517613418543778067770037634/8ff579f1-b7db-45c7-8377-31fea10ebe6e.dcm"
@@ -406,7 +387,7 @@
       }
     },
     "9": {
-      "source_stem": "75b10a47-0200-496c-8349-41e713592ab7",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.534067885103823546819066437895",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -417,8 +398,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0046",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0046/1.3.6.1.4.1.14519.5.2.1.6655.2359.106022758390603481546783311004/SR_1.2.826.0.1.3680043.8.498.63774704148519511102726339080377830409/75b10a47-0200-496c-8349-41e713592ab7.dcm",
-        "original_filename": "75b10a47-0200-496c-8349-41e713592ab7.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0046/1.3.6.1.4.1.14519.5.2.1.6655.2359.106022758390603481546783311004/SR_1.2.826.0.1.3680043.8.498.63774704148519511102726339080377830409/75b10a47-0200-496c-8349-41e713592ab7.dcm"
@@ -434,7 +413,7 @@
       }
     },
     "10": {
-      "source_stem": "13091577-38be-4472-aad1-91c6ed8f7237",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.304974717481807644951231312250",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -445,8 +424,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0220",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0220/1.3.6.1.4.1.14519.5.2.1.6655.2359.295513324265646964862799813089/SR_1.2.826.0.1.3680043.8.498.49952007849640229870934804279875749142/13091577-38be-4472-aad1-91c6ed8f7237.dcm",
-        "original_filename": "13091577-38be-4472-aad1-91c6ed8f7237.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0220/1.3.6.1.4.1.14519.5.2.1.6655.2359.295513324265646964862799813089/SR_1.2.826.0.1.3680043.8.498.49952007849640229870934804279875749142/13091577-38be-4472-aad1-91c6ed8f7237.dcm"
@@ -462,7 +439,7 @@
       }
     },
     "11": {
-      "source_stem": "7ceda678-8fa4-4725-af51-d6368232f1e6",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.120803656521683518484558976910",
       "class": "Squamous Cell Carcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -473,8 +450,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-G0014",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-G0014/1.3.6.1.4.1.14519.5.2.1.6655.2359.250279930389641305874884580503/SR_1.2.826.0.1.3680043.8.498.72789224417920859117730901685831330513/7ceda678-8fa4-4725-af51-d6368232f1e6.dcm",
-        "original_filename": "7ceda678-8fa4-4725-af51-d6368232f1e6.dcm",
         "label_text": "Squamous Cell Carcinoma",
         "class_name": "Squamous_Cell_Carcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-G0014/1.3.6.1.4.1.14519.5.2.1.6655.2359.250279930389641305874884580503/SR_1.2.826.0.1.3680043.8.498.72789224417920859117730901685831330513/7ceda678-8fa4-4725-af51-d6368232f1e6.dcm"
@@ -490,7 +465,7 @@
       }
     },
     "12": {
-      "source_stem": "39e66143-95c3-410c-b4ee-e91485a9707d",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.105646998524672211061348473543",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -501,8 +476,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0233",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0233/1.3.6.1.4.1.14519.5.2.1.6655.2359.155030416168327208801914929991/SR_1.2.826.0.1.3680043.8.498.53971796858985436224076766911809652279/39e66143-95c3-410c-b4ee-e91485a9707d.dcm",
-        "original_filename": "39e66143-95c3-410c-b4ee-e91485a9707d.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0233/1.3.6.1.4.1.14519.5.2.1.6655.2359.155030416168327208801914929991/SR_1.2.826.0.1.3680043.8.498.53971796858985436224076766911809652279/39e66143-95c3-410c-b4ee-e91485a9707d.dcm"
@@ -518,7 +491,7 @@
       }
     },
     "13": {
-      "source_stem": "4d0e9697-d237-4562-a31b-3bf70fbf2efb",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.127491376592164692149593417979",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -529,8 +502,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0229",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0229/1.3.6.1.4.1.14519.5.2.1.6655.2359.165031265061969856468006601662/SR_1.2.826.0.1.3680043.8.498.91030781938583688456006376245589659946/4d0e9697-d237-4562-a31b-3bf70fbf2efb.dcm",
-        "original_filename": "4d0e9697-d237-4562-a31b-3bf70fbf2efb.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0229/1.3.6.1.4.1.14519.5.2.1.6655.2359.165031265061969856468006601662/SR_1.2.826.0.1.3680043.8.498.91030781938583688456006376245589659946/4d0e9697-d237-4562-a31b-3bf70fbf2efb.dcm"
@@ -546,7 +517,7 @@
       }
     },
     "14": {
-      "source_stem": "b5a2fc6c-35cc-432d-b680-54a18ae0c882",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.162323585842502982172621180297",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -557,8 +528,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0110",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0110/1.3.6.1.4.1.14519.5.2.1.6655.2359.252813492890296277156894349853/SR_1.2.826.0.1.3680043.8.498.17379454231208521279318538432748229240/b5a2fc6c-35cc-432d-b680-54a18ae0c882.dcm",
-        "original_filename": "b5a2fc6c-35cc-432d-b680-54a18ae0c882.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0110/1.3.6.1.4.1.14519.5.2.1.6655.2359.252813492890296277156894349853/SR_1.2.826.0.1.3680043.8.498.17379454231208521279318538432748229240/b5a2fc6c-35cc-432d-b680-54a18ae0c882.dcm"
@@ -574,7 +543,7 @@
       }
     },
     "15": {
-      "source_stem": "edae1800-eaf2-4aa2-87f8-59a08e9cbaac",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.209986816762425037643290665975",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -585,8 +554,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0248",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0248/1.3.6.1.4.1.14519.5.2.1.6655.2359.337789650282603982270894555820/SR_1.2.826.0.1.3680043.8.498.91419350673981042075349768409857596278/edae1800-eaf2-4aa2-87f8-59a08e9cbaac.dcm",
-        "original_filename": "edae1800-eaf2-4aa2-87f8-59a08e9cbaac.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0248/1.3.6.1.4.1.14519.5.2.1.6655.2359.337789650282603982270894555820/SR_1.2.826.0.1.3680043.8.498.91419350673981042075349768409857596278/edae1800-eaf2-4aa2-87f8-59a08e9cbaac.dcm"
@@ -602,7 +569,7 @@
       }
     },
     "16": {
-      "source_stem": "f731c3f8-76f3-47e9-b495-fa2a273c1d34",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.176576275005338996810942549217",
       "class": "Small Cell Carcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -613,8 +580,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-B0040",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-B0040/1.3.6.1.4.1.14519.5.2.1.6655.2359.255747745866073464283113851535/SR_1.2.826.0.1.3680043.8.498.7998539981694826541945259655868290261/f731c3f8-76f3-47e9-b495-fa2a273c1d34.dcm",
-        "original_filename": "f731c3f8-76f3-47e9-b495-fa2a273c1d34.dcm",
         "label_text": "Small Cell Carcinoma",
         "class_name": "Small_Cell_Carcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-B0040/1.3.6.1.4.1.14519.5.2.1.6655.2359.255747745866073464283113851535/SR_1.2.826.0.1.3680043.8.498.7998539981694826541945259655868290261/f731c3f8-76f3-47e9-b495-fa2a273c1d34.dcm"
@@ -630,7 +595,7 @@
       }
     },
     "17": {
-      "source_stem": "2a4582e6-311a-4f7b-b0d8-e6b99893bbef",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.238521410646958140909119096300",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -641,8 +606,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0233",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0233/1.3.6.1.4.1.14519.5.2.1.6655.2359.155030416168327208801914929991/SR_1.2.826.0.1.3680043.8.498.85055300856255927088689459896286458755/2a4582e6-311a-4f7b-b0d8-e6b99893bbef.dcm",
-        "original_filename": "2a4582e6-311a-4f7b-b0d8-e6b99893bbef.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0233/1.3.6.1.4.1.14519.5.2.1.6655.2359.155030416168327208801914929991/SR_1.2.826.0.1.3680043.8.498.85055300856255927088689459896286458755/2a4582e6-311a-4f7b-b0d8-e6b99893bbef.dcm"
@@ -658,7 +621,7 @@
       }
     },
     "18": {
-      "source_stem": "c7672f53-159a-434c-8265-7477806185b5",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.380397434728051043686816264024",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -669,8 +632,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0103",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0103/1.3.6.1.4.1.14519.5.2.1.6655.2359.117939566926463131507098037796/SR_1.2.826.0.1.3680043.8.498.18406555603323554906855418408480334989/c7672f53-159a-434c-8265-7477806185b5.dcm",
-        "original_filename": "c7672f53-159a-434c-8265-7477806185b5.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0103/1.3.6.1.4.1.14519.5.2.1.6655.2359.117939566926463131507098037796/SR_1.2.826.0.1.3680043.8.498.18406555603323554906855418408480334989/c7672f53-159a-434c-8265-7477806185b5.dcm"
@@ -686,7 +647,7 @@
       }
     },
     "19": {
-      "source_stem": "2b70e827-2ce0-4935-8c95-5e0f6e228819",
+      "source_stem": "1.3.6.1.4.1.14519.5.2.1.6655.2359.280174179667592914685582620050",
       "class": "Adenocarcinoma",
       "map_type": "bbox",
       "expected_record": {
@@ -697,8 +658,6 @@
       },
       "expected_extra": {
         "subject_id": "Lung_Dx-A0185",
-        "source_file": "data/lung_pet_ct_dx/Lung_Dx-A0185/1.3.6.1.4.1.14519.5.2.1.6655.2359.784847912712667302698302658351/SR_1.2.826.0.1.3680043.8.498.49822250477315174609408206836390124387/2b70e827-2ce0-4935-8c95-5e0f6e228819.dcm",
-        "original_filename": "2b70e827-2ce0-4935-8c95-5e0f6e228819.dcm",
         "label_text": "Adenocarcinoma",
         "class_name": "Adenocarcinoma",
         "bbox_file": "data/lung_pet_ct_dx/Lung_Dx-A0185/1.3.6.1.4.1.14519.5.2.1.6655.2359.784847912712667302698302658351/SR_1.2.826.0.1.3680043.8.498.49822250477315174609408206836390124387/2b70e827-2ce0-4935-8c95-5e0f6e228819.dcm"
